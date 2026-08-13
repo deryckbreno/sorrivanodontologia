@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorrivan Odontologia e Estética</title>
+<meta name="description" content="Sorrivan Odontologia e Estética — Sorrisos que valem ouro. Agende sua consulta.">
+
+<style>
+  :root{
+    --preto: #0a0a0a;
+    --preto2: #141210;
+    --preto-card: #1b1815;
+    --dourado: #cfa15a;
+    --dourado-claro: #e9cd97;
+    --dourado-escuro: #8a6a34;
+    --branco: #f5f2ec;
+    --cinza: #b9b3a8;
+    --linha: rgba(207,161,90,0.25);
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: "Poppins", "Segoe UI", Arial, sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--preto);
+    color:var(--branco);
+    font-family:var(--sans);
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--dourado); color:#0a0a0a; }
+
+  a{ text-decoration:none; color:inherit; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  h1,h2,h3{ font-family:var(--serif); font-weight:600; letter-spacing:.5px; }
+
+  .gold-text{
+    background:linear-gradient(120deg, var(--dourado-escuro), var(--dourado-claro), var(--dourado));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 32px;
+    border-radius:2px;
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:.92rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    cursor:pointer;
+    border:1px solid var(--dourado);
+    transition:all .35s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(120deg, var(--dourado-escuro), var(--dourado-claro));
+    color:#0a0a0a;
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 30px rgba(207,161,90,0.35);
+  }
+  .btn-outline{
+    background:transparent;
+    color:var(--dourado-claro);
+  }
+  .btn-outline:hover{
+    background:rgba(207,161,90,0.1);
+    transform:translateY(-2px);
+  }
+
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:.72rem;
+    color:var(--dourado);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:34px; height:1px;
+    background:var(--dourado);
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:1000;
+    background:rgba(10,10,10,0.7);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  header.scrolled{
+    background:rgba(10,10,10,0.92);
+    border-bottom:1px solid var(--linha);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 28px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--serif);
+    font-size:1.35rem;
+    letter-spacing:2px;
+  }
+  .logo span{ color:var(--dourado-claro); }
+  .nav-links{
+    display:flex;
+    gap:38px;
+  }
+  .nav-links a{
+    font-size:.82rem;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    font-weight:500;
+    color:var(--cinza);
+    position:relative;
+    padding-bottom:6px;
+    transition:color .3s ease;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:1px;
+    background:var(--dourado);
+    transition:width .3s ease;
+  }
+  .nav-links a:hover{ color:var(--dourado-claro); }
+  .nav-links a:hover::after{ width:100%; }
+
+  .nav-cta{ display:flex; align-items:center; gap:20px; }
+  .nav-cta .btn{ padding:11px 22px; font-size:.75rem; }
+
+  .burger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+    z-index:1100;
+  }
+  .burger span{
+    width:26px; height:2px;
+    background:var(--dourado-claro);
+    transition:all .3s ease;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    padding:140px 0 80px;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(207,161,90,0.12), transparent 45%),
+      radial-gradient(circle at 10% 80%, rgba(207,161,90,0.08), transparent 40%),
+      var(--preto);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(207,161,90,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(207,161,90,0.05) 1px, transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at center, black 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:60px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5vw, 4.1rem);
+    line-height:1.08;
+    margin-bottom:26px;
+    opacity:0;
+    animation:riseIn .9s ease forwards .15s;
+  }
+  .hero p.lead{
+    font-size:1.08rem;
+    color:var(--cinza);
+    max-width:480px;
+    margin-bottom:38px;
+    line-height:1.7;
+    opacity:0;
+    animation:riseIn .9s ease forwards .35s;
+  }
+  .hero-actions{
+    display:flex; gap:18px; flex-wrap:wrap;
+    opacity:0;
+    animation:riseIn .9s ease forwards .55s;
+  }
+  .hero-stats{
+    display:flex;
+    gap:40px;
+    margin-top:56px;
+    opacity:0;
+    animation:riseIn .9s ease forwards .75s;
+  }
+  .hero-stats div strong{
+    display:block;
+    font-family:var(--serif);
+    font-size:1.9rem;
+    color:var(--dourado-claro);
+  }
+  .hero-stats div span{
+    font-size:.75rem;
+    color:var(--cinza);
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+
+  @keyframes riseIn{
+    from{ opacity:0; transform:translateY(24px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .hero-frame{
+    position:relative;
+    opacity:0;
+    animation:riseIn 1s ease forwards .4s;
+  }
+  .hero-frame::before{
+    content:"";
+    position:absolute;
+    top:-18px; left:-18px;
+    right:18px; bottom:18px;
+    border:1px solid var(--dourado);
+    z-index:0;
+  }
+  .hero-frame img{
+    position:relative;
+    z-index:1;
+    width:100%;
+    height:560px;
+    object-fit:cover;
+    filter:saturate(0.85) contrast(1.05);
+    border:1px solid var(--linha);
+  }
+  .hero-frame .badge{
+    position:absolute;
+    bottom:-24px; left:-24px;
+    background:var(--preto2);
+    border:1px solid var(--dourado);
+    padding:18px 22px;
+    z-index:2;
+    max-width:230px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+  }
+  .hero-frame .badge strong{
+    color:var(--dourado-claro);
+    font-family:var(--serif);
+    display:block;
+    font-size:1.05rem;
+    margin-bottom:4px;
+  }
+  .hero-frame .badge span{
+    font-size:.78rem;
+    color:var(--cinza);
+  }
+
+  .scroll-hint{
+    position:absolute;
+    bottom:34px; left:50%;
+    transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center;
+    gap:8px;
+    color:var(--cinza);
+    font-size:.68rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    z-index:2;
+  }
+  .scroll-hint .line{
+    width:1px; height:36px;
+    background:linear-gradient(var(--dourado), transparent);
+    animation:pulseLine 1.8s ease-in-out infinite;
+  }
+  @keyframes pulseLine{
+    0%,100%{ opacity:.3; } 50%{ opacity:1; }
+  }
+
+  /* ===== SECTION GENERIC ===== */
+  section{ padding:120px 0; position:relative; }
+  .section-head{ max-width:640px; margin-bottom:64px; }
+  .section-head h2{ font-size:clamp(2rem, 3.6vw, 2.8rem); line-height:1.2; }
+  .section-head p{ color:var(--cinza); margin-top:18px; line-height:1.7; }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(36px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ===== ABOUT ===== */
+  .about{ background:var(--preto2); }
+  .about-grid{
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    gap:70px;
+    align-items:center;
+  }
+  .about-photos{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .about-photos img{
+    width:100%; height:100%;
+    object-fit:cover;
+    border:1px solid var(--linha);
+  }
+  .about-photos .tall{ grid-row:span 2; height:100%; }
+  .about-photos figure:nth-child(1){ grid-row: span 2; }
+  .about-photos img.a1{ height:466px; }
+  .about-photos img.a2{ height:225px; }
+  .about-photos img.a3{ height:225px; }
+
+  .about-text p{
+    color:var(--cinza);
+    line-height:1.85;
+    margin-bottom:22px;
+    font-size:1rem;
+  }
+  .about-list{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  .about-list li{
+    display:flex; align-items:center; gap:12px;
+    font-size:.92rem;
+    color:var(--branco);
+  }
+  .about-list li::before{
+    content:"✦";
+    color:var(--dourado);
+    font-size:.85rem;
+  }
+
+  /* ===== SERVICES ===== */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--linha);
+    border:1px solid var(--linha);
+  }
+  .service-card{
+    background:var(--preto);
+    padding:44px 36px;
+    transition:background .35s ease, transform .35s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .service-card::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:100%; height:2px;
+    background:linear-gradient(90deg, var(--dourado-escuro), var(--dourado-claro));
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .4s ease;
+  }
+  .service-card:hover{ background:var(--preto-card); transform:translateY(-6px); }
+  .service-card:hover::after{ transform:scaleX(1); }
+  .service-num{
+    font-family:var(--serif);
+    color:var(--dourado-escuro);
+    font-size:.85rem;
+    letter-spacing:2px;
+    margin-bottom:22px;
+    display:block;
+  }
+  .service-card h3{
+    font-size:1.28rem;
+    margin-bottom:14px;
+    color:var(--branco);
+  }
+  .service-card p{
+    color:var(--cinza);
+    font-size:.92rem;
+    line-height:1.7;
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery{ background:var(--preto2); }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-auto-rows:200px;
+    gap:14px;
+  }
+  .gallery-grid figure{
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--linha);
+    cursor:pointer;
+  }
+  .gallery-grid figure:nth-child(1){ grid-column:span 2; grid-row:span 2; }
+  .gallery-grid figure:nth-child(4){ grid-column:span 2; }
+  .gallery-grid img{
+    width:100%; height:100%;
+    object-fit:cover;
+    transition:transform .6s ease, filter .6s ease;
+    filter:grayscale(.25) contrast(1.05);
+  }
+  .gallery-grid figure:hover img{
+    transform:scale(1.08);
+    filter:grayscale(0) contrast(1.1);
+  }
+  .gallery-grid figcaption{
+    position:absolute; inset:auto 0 0 0;
+    padding:18px;
+    background:linear-gradient(0deg, rgba(0,0,0,0.85), transparent);
+    font-size:.8rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--dourado-claro);
+    opacity:0;
+    transform:translateY(10px);
+    transition:all .4s ease;
+  }
+  .gallery-grid figure:hover figcaption{ opacity:1; transform:translateY(0); }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials{ text-align:center; }
+  .testi-track{
+    max-width:720px;
+    margin:0 auto;
+    position:relative;
+    min-height:210px;
+  }
+  .testi-slide{
+    position:absolute; inset:0;
+    opacity:0;
+    transition:opacity .6s ease;
+    pointer-events:none;
+  }
+  .testi-slide.active{ opacity:1; pointer-events:auto; }
+  .stars{ color:var(--dourado); font-size:1.1rem; margin-bottom:22px; letter-spacing:4px; }
+  .testi-slide p{
+    font-family:var(--serif);
+    font-size:1.3rem;
+    line-height:1.6;
+    color:var(--branco);
+    margin-bottom:22px;
+  }
+  .testi-slide span{
+    color:var(--dourado);
+    font-size:.85rem;
+    text-transform:uppercase;
+    letter-spacing:2px;
+  }
+  .testi-dots{
+    display:flex; justify-content:center; gap:10px; margin-top:36px;
+  }
+  .testi-dots button{
+    width:9px; height:9px; border-radius:50%;
+    border:1px solid var(--dourado);
+    background:transparent;
+    cursor:pointer;
+    padding:0;
+    transition:background .3s ease;
+  }
+  .testi-dots button.active{ background:var(--dourado); }
+
+  /* ===== CTA STRIP ===== */
+  .cta-strip{
+    background:linear-gradient(120deg, #171310, #221a10 60%, #171310);
+    border-top:1px solid var(--linha);
+    border-bottom:1px solid var(--linha);
+    padding:70px 0;
+  }
+  .cta-strip .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+    flex-wrap:wrap;
+  }
+  .cta-strip h3{
+    font-size:1.7rem;
+    max-width:520px;
+  }
+  .cta-strip p{ color:var(--cinza); margin-top:10px; }
+
+  /* ===== CONTACT ===== */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+  }
+  .info-list{ margin-top:30px; display:flex; flex-direction:column; gap:24px; }
+  .info-item{ display:flex; gap:18px; align-items:flex-start; }
+  .info-icon{
+    width:44px; height:44px;
+    flex-shrink:0;
+    border:1px solid var(--dourado);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--dourado-claro);
+    font-size:1.1rem;
+  }
+  .info-item h4{ font-size:.95rem; margin-bottom:4px; color:var(--branco); }
+  .info-item p, .info-item a{ color:var(--cinza); font-size:.9rem; line-height:1.6; }
+  .info-item a:hover{ color:var(--dourado-claro); }
+
+  .social-row{ display:flex; gap:14px; margin-top:34px; }
+  .social-row a{
+    width:42px; height:42px;
+    border:1px solid var(--linha);
+    display:flex; align-items:center; justify-content:center;
+    transition:all .3s ease;
+    font-size:1rem;
+  }
+  .social-row a:hover{ border-color:var(--dourado); color:var(--dourado-claro); transform:translateY(-3px); }
+
+  form{
+    background:var(--preto2);
+    border:1px solid var(--linha);
+    padding:40px;
+  }
+  .form-row{ display:flex; gap:16px; }
+  .field{ margin-bottom:20px; flex:1; }
+  .field label{
+    display:block;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    color:var(--dourado);
+    margin-bottom:8px;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--linha);
+    padding:10px 2px;
+    color:var(--branco);
+    font-family:var(--sans);
+    font-size:.95rem;
+    transition:border-color .3s ease;
+  }
+  .field select option{ background:var(--preto); color:var(--branco); }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--dourado);
+  }
+  .field textarea{ resize:vertical; min-height:90px; }
+  form .btn{ width:100%; justify-content:center; margin-top:6px; }
+
+  .form-msg{
+    margin-top:16px;
+    font-size:.85rem;
+    color:var(--dourado-claro);
+    display:none;
+  }
+  .form-msg.show{ display:block; }
+
+  /* ===== MAP ===== */
+  .map-wrap{
+    margin-top:90px;
+    border:1px solid var(--linha);
+    filter:grayscale(1) invert(0.92) contrast(0.9);
+    height:340px;
+  }
+  .map-wrap iframe{ width:100%; height:100%; border:0; }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--preto2);
+    border-top:1px solid var(--linha);
+    padding:60px 0 30px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:50px;
+    padding-bottom:40px;
+  }
+  .footer-grid h4{
+    font-size:.85rem;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color:var(--dourado);
+    margin-bottom:20px;
+  }
+  .footer-grid ul li{ margin-bottom:12px; }
+  .footer-grid ul a{ color:var(--cinza); font-size:.9rem; }
+  .footer-grid ul a:hover{ color:var(--dourado-claro); }
+  .footer-brand p{ color:var(--cinza); font-size:.88rem; margin-top:16px; line-height:1.7; max-width:320px; }
+  .footer-bottom{
+    border-top:1px solid var(--linha);
+    padding-top:26px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:.78rem; color:var(--cinza);
+  }
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .whats-float{
+    position:fixed;
+    bottom:26px; right:26px;
+    z-index:900;
+    width:60px; height:60px;
+    border-radius:50%;
+    background:linear-gradient(120deg, var(--dourado-escuro), var(--dourado-claro));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 12px 30px rgba(207,161,90,0.4);
+    font-size:1.6rem;
+    color:#0a0a0a;
+    animation:floatBounce 2.6s ease-in-out infinite;
+    transition:transform .3s ease;
+  }
+  .whats-float:hover{ transform:scale(1.08); }
+  @keyframes floatBounce{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-8px); }
+  }
+
+  /* ===== BACK TO TOP ===== */
+  .top-btn{
+    position:fixed;
+    bottom:26px; left:26px;
+    z-index:900;
+    width:44px; height:44px;
+    border:1px solid var(--dourado);
+    background:rgba(10,10,10,0.7);
+    color:var(--dourado-claro);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    opacity:0; pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .top-btn.show{ opacity:1; pointer-events:auto; }
+  .top-btn:hover{ transform:translateY(-4px); }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:960px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-frame{ order:-1; }
+    .hero-frame img{ height:380px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .services-grid{ grid-template-columns:1fr 1fr; }
+    .gallery-grid{ grid-template-columns:1fr 1fr; grid-auto-rows:160px; }
+    .gallery-grid figure:nth-child(1){ grid-column:span 2; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+
+  @media(max-width:720px){
+    .nav-links, .nav-cta .btn-outline{ display:none; }
+    .burger{ display:flex; }
+    .nav-cta{ gap:0; }
+    section{ padding:80px 0; }
+    .services-grid{ grid-template-columns:1fr; }
+    .about-photos{ grid-template-columns:1fr 1fr; }
+    .about-photos img.a1{ height:220px; }
+    .about-photos img.a2, .about-photos img.a3{ height:105px; }
+    .about-list{ grid-template-columns:1fr; }
+    .form-row{ flex-direction:column; gap:0; }
+    .cta-strip .container{ flex-direction:column; align-items:flex-start; }
+    .footer-grid{ grid-template-columns:1fr; gap:32px; }
+    .hero-stats{ gap:26px; flex-wrap:wrap; }
+
+    .nav-links.mobile-open{
+      display:flex;
+      position:fixed;
+      top:0; right:0;
+      height:100vh;
+      width:78%;
+      max-width:320px;
+      background:var(--preto2);
+      border-left:1px solid var(--linha);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:110px 36px 40px;
+      gap:28px;
+      z-index:1050;
+      animation:slideIn .35s ease forwards;
+    }
+    @keyframes slideIn{ from{ transform:translateX(100%); } to{ transform:translateX(0); } }
+    .nav-links.mobile-open a{ font-size:1rem; }
+  }
+
+  .overlay-bg{
+    display:none;
+    position:fixed; inset:0;
+    background:rgba(0,0,0,0.6);
+    z-index:1040;
+  }
+  .overlay-bg.show{ display:block; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="nav">
+    <a href="#top" class="logo">SORRI<span>VAN</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sobre" class="nav-link">Sobre</a>
+      <a href="#servicos" class="nav-link">Serviços</a>
+      <a href="#galeria" class="nav-link">Galeria</a>
+      <a href="#depoimentos" class="nav-link">Depoimentos</a>
+      <a href="#contato" class="nav-link">Contato</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contato" class="btn btn-outline">Contato</a>
+      <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-primary">Agendar</a>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+<div class="overlay-bg" id="overlay"></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Odontologia &amp; Estética</div>
+      <h1>Sorrisos que valem <span class="gold-text">ouro</span>.</h1>
+      <p class="lead">Na Sorrivan, cuidamos do seu sorriso com técnica, delicadeza e um ambiente pensado para o seu conforto. Odontologia de alto padrão com o toque humano que você merece.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-primary">Agendar Consulta</a>
+        <a href="#servicos" class="btn btn-outline">Ver Serviços</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>+12</strong><span>Anos de experiência</span></div>
+        <div><strong>+3000</strong><span>Sorrisos transformados</span></div>
+        <div><strong>4.9★</strong><span>Avaliação dos pacientes</span></div>
+      </div>
+    </div>
+    <div class="hero-frame">
+      <img src="img/consultorio1.png" alt="Consultório Sorrivan Odontologia e Estética">
+      <div class="badge">
+        <strong>Ambiente Premium</strong>
+        <span>Equipamentos modernos e consultórios climatizados</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Role</span><div class="line"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="container about-grid">
+    <div class="about-photos reveal">
+      <img class="a1" src="foto/Captura de tela 2026-08-13 195306.png" alt="Recepção Sorrivan">
+      <img class="a2" src="foto/Captura de tela 2026-08-13 195306.png" alt="Sala de espera Sorrivan">
+      <img class="a3" src="foto/Captura de tela 2026-08-13 195242.png" alt="Sala de atendimento Sorrivan">
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">Quem Somos</div>
+      <h2>Uma clínica pensada em cada <span class="gold-text">detalhe</span></h2>
+      <p>A Sorrivan Odontologia e Estética nasceu para oferecer muito mais do que tratamentos dentários: entregamos uma experiência. Nossa recepção acolhedora, consultórios equipados e equipe especializada trabalham juntos para transformar sua visita ao dentista em um momento de cuidado e confiança.</p>
+      <p>Combinamos técnicas modernas de odontologia com procedimentos estéticos, sempre com atendimento humanizado e atenção individual a cada paciente.</p>
+      <ul class="about-list">
+        <li>Equipe especializada</li>
+        <li>Ambiente climatizado</li>
+        <li>Equipamentos modernos</li>
+        <li>Atendimento humanizado</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">O Que Fazemos</div>
+      <h2>Serviços que cuidam do seu sorriso</h2>
+      <p>Do check-up de rotina aos procedimentos estéticos mais avançados, cada tratamento é feito sob medida para você.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <h3>Odontologia Geral</h3>
+        <p>Consultas, limpezas, restaurações e prevenção para manter sua saúde bucal em dia.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <h3>Estética Dental</h3>
+        <p>Clareamento, lentes de contato dental e harmonização do sorriso com resultados naturais.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <h3>Ortodontia</h3>
+        <p>Aparelhos fixos e alinhadores invisíveis para corrigir o alinhamento com conforto.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">04</span>
+        <h3>Implantodontia</h3>
+        <p>Implantes dentários com tecnologia de ponta e acompanhamento completo.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">05</span>
+        <h3>Harmonização Facial</h3>
+        <p>Procedimentos estéticos faciais que realçam sua beleza natural com segurança.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">06</span>
+        <h3>Odontopediatria</h3>
+        <p>Atendimento especializado e acolhedor para os pequenos pacientes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip" style="padding:0; margin-bottom:0;">
+  <div class="container">
+    <div>
+      <h3>Pronto para transformar o seu <span class="gold-text">sorriso</span>?</h3>
+      <p>Agende sua avaliação gratuita e conheça nossa clínica de perto.</p>
+    </div>
+    <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-primary">Falar no WhatsApp</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Nosso Espaço</div>
+      <h2>Conheça a clínica por dentro</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <figure><img src="foto/Captura de tela 2026-08-13 195254.png" alt="Consultório 1"><figcaption>Consultório Odontológico</figcaption></figure>
+      <figure><img src="foto/Captura de tela 2026-08-13 195306.png" alt="Recepção"><figcaption>Recepção</figcaption></figure>
+      <figure><img src="foto/Captura de tela 2026-08-13 195254.png" alt="Sala de espera"><figcaption>Sala de Espera</figcaption></figure>
+      <figure><img src="foto/Captura de tela 2026-08-13 195316.png" alt="Consultório 2"><figcaption>Sala de Atendimento</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="depoimentos">
+  <div class="container">
+    <div class="section-head reveal" style="margin:0 auto 60px; text-align:center;">
+      <div class="eyebrow" style="justify-content:center;"><span></span>Depoimentos</div>
+      <h2>O que nossos pacientes dizem</h2>
+    </div>
+    <div class="testi-track reveal">
+      <div class="testi-slide active">
+        <div class="stars">★★★★★</div>
+        <p>"Atendimento incrível, equipe super atenciosa e ambiente muito agradável. Recomendo demais!"</p>
+        <span>Rita de Cássia</span>
+      </div>
+      <div class="testi-slide">
+        <div class="stars">★★★★★</div>
+        <p>"Fiz meu clareamento na Sorrivan e o resultado superou minhas expectativas. Voltarei sempre!"</p>
+        <span>Camila Souza</span>
+      </div>
+      <div class="testi-slide">
+        <div class="stars">★★★★★</div>
+        <p>"Profissionais muito qualificados e clínica impecável. Me senti segura em cada consulta."</p>
+        <span>Fernando Alves</span>
+      </div>
+      <div class="testi-dots" id="testiDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contato">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Fale Conosco</div>
+      <h2>Vamos agendar sua <span class="gold-text">consulta</span>?</h2>
+      <p style="color:var(--cinza); margin-top:16px; line-height:1.7;">Estamos prontos para te atender. Entre em contato pelo formulário, telefone ou WhatsApp.</p>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div><h4>Endereço</h4><p>R. 29 — próximo ao centro, sua cidade</p></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div><h4>Telefone / WhatsApp</h4><a href="https://wa.me/5500000000000">(00) 00000-0000</a></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div><h4>E-mail</h4><a href="mailto:contato@sorrivan.com.br">contato@sorrivan.com.br</a></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕑</div>
+          <div><h4>Horário</h4><p>Seg a Sex — 08h às 18h | Sáb — 08h às 12h</p></div>
+        </div>
+      </div>
+      <div class="social-row">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="https://wa.me/5500000000000" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+
+    <form id="contactForm" class="reveal">
+      <div class="form-row">
+        <div class="field"><label>Nome</label><input type="text" required placeholder="Seu nome"></div>
+        <div class="field"><label>Telefone</label><input type="tel" required placeholder="(00) 00000-0000"></div>
+      </div>
+      <div class="field"><label>E-mail</label><input type="email" required placeholder="seu@email.com"></div>
+      <div class="field">
+        <label>Serviço de interesse</label>
+        <select>
+          <option>Odontologia Geral</option>
+          <option>Estética Dental</option>
+          <option>Ortodontia</option>
+          <option>Implantodontia</option>
+          <option>Harmonização Facial</option>
+          <option>Odontopediatria</option>
+        </select>
+      </div>
+      <div class="field"><label>Mensagem</label><textarea placeholder="Conte um pouco sobre o que você precisa"></textarea></div>
+      <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+      <div class="form-msg" id="formMsg">Mensagem enviada! Em breve entraremos em contato. ✦</div>
+    </form>
+  </div>
+
+  <div class="container">
+    <div class="map-wrap reveal">
+      <iframe src="https://www.google.com/maps?q=Sorrivan%20Odontologia%20e%20Est%C3%A9tica&output=embed" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">SORRI<span>VAN</span></div>
+        <p>Odontologia e Estética com excelência e cuidado. Seu sorriso merece o melhor.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="#">(00) 00000-0000</a></li>
+          <li><a href="#">contato@sorrivan.com.br</a></li>
+          <li><a href="#">R. 29, sua cidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Sorrivan Odontologia e Estética. Todos os direitos reservados.</span>
+      <span>Desenvolvido com ✦ dedicação</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5500000000000" target="_blank" class="whats-float" aria-label="WhatsApp">💬</a>
+<div class="top-btn" id="topBtn" aria-label="Voltar ao topo">↑</div>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('header');
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+    topBtn.classList.toggle('show', window.scrollY > 500);
+  });
+  topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  const overlay = document.getElementById('overlay');
+  function closeMenu(){
+    navLinks.classList.remove('mobile-open');
+    overlay.classList.remove('show');
+    burger.classList.remove('active');
+  }
+  burger.addEventListener('click', () => {
+    navLinks.classList.toggle('mobile-open');
+    overlay.classList.toggle('show');
+  });
+  overlay.addEventListener('click', closeMenu);
+  document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', closeMenu));
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => io.observe(el));
+
+  // Testimonials carousel
+  const slides = document.querySelectorAll('.testi-slide');
+  const dotsWrap = document.getElementById('testiDots');
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    if(i===0) b.classList.add('active');
+    b.addEventListener('click', () => showSlide(i));
+    dotsWrap.appendChild(b);
+  });
+  let current = 0;
+  function showSlide(i){
+    slides[current].classList.remove('active');
+    dotsWrap.children[current].classList.remove('active');
+    current = i;
+    slides[current].classList.add('active');
+    dotsWrap.children[current].classList.add('active');
+  }
+  setInterval(() => showSlide((current + 1) % slides.length), 5000);
+
+  // Contact form (demo only)
+  const form = document.getElementById('contactForm');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    msg.classList.add('show');
+    form.reset();
+    setTimeout(() => msg.classList.remove('show'), 5000);
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
